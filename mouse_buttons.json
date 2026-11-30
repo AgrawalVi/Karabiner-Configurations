@@ -2,16 +2,17 @@
   "title": "Mouse Buttons Configuration",
   "rules": [
     {
-      "description": "Right Command + Left/Right Arrow -> Mouse Button 4 / 5 (Safari Back/Forward in Safari)",
+      "description": "Right Command + Left/Right Arrow -> Mouse Button 4 / 5 (Cmd+[/] in Safari & Linear)",
       "manipulators": [
         {
-          "description": "Right Command + Left Arrow -> Safari Back (Cmd+[)",
+          "description": "Right Command + Left Arrow -> Back (Cmd+[) in Safari & Linear",
           "type": "basic",
           "conditions": [
             {
               "type": "frontmost_application_if",
               "bundle_identifiers": [
-                "^com\\.apple\\.Safari$"
+                "^com\\.apple\\.Safari$",
+                "^com\\.linear$"
               ]
             }
           ],
@@ -36,13 +37,14 @@
           ]
         },
         {
-          "description": "Right Command + Right Arrow -> Safari Forward (Cmd+])",
+          "description": "Right Command + Right Arrow -> Forward (Cmd+]) in Safari & Linear",
           "type": "basic",
           "conditions": [
             {
               "type": "frontmost_application_if",
               "bundle_identifiers": [
-                "^com\\.apple\\.Safari$"
+                "^com\\.apple\\.Safari$",
+                "^com\\.linear$"
               ]
             }
           ],
@@ -73,7 +75,8 @@
             {
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
-                "^com\\.apple\\.Safari$"
+                "^com\\.apple\\.Safari$",
+                "^com\\.linear$"
               ]
             }
           ],
@@ -101,7 +104,8 @@
             {
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
-                "^com\\.apple\\.Safari$"
+                "^com\\.apple\\.Safari$",
+                "^com\\.linear$"
               ]
             }
           ],
@@ -119,6 +123,69 @@
           "to": [
             {
               "pointing_button": "button5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Mouse Button 4 / 5 -> Back/Forward (Cmd+[/]) in Safari & Linear",
+      "manipulators": [
+        {
+          "description": "Mouse Button 4 -> Back (Cmd+[) in Safari & Linear",
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Safari$",
+                "^com\\.linear$"
+              ]
+            }
+          ],
+          "from": {
+            "pointing_button": "button4",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "open_bracket",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ]
+        },
+        {
+          "description": "Mouse Button 5 -> Forward (Cmd+]) in Safari & Linear",
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Safari$",
+                "^com\\.linear$"
+              ]
+            }
+          ],
+          "from": {
+            "pointing_button": "button5",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "close_bracket",
+              "modifiers": [
+                "left_command"
+              ]
             }
           ]
         }
